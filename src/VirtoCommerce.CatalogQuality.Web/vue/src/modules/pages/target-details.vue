@@ -145,10 +145,8 @@ const toolbar = computed<IBladeToolbar[]>(() => [
       loading.value = true;
       try {
         await api.targets.targetDelete([param.value!]);
-        // deleted: drop unsaved changes, otherwise closing the blade asks to save them
-        form.setBaseline();
         callParent("reload");
-        closeSelf();
+        closeSelf({ force: true });
       } catch (e) {
         showError(String((e as Error).message ?? e));
       } finally {
