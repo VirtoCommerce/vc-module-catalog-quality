@@ -42,7 +42,6 @@
           :label="$t('CATALOG_QUALITY.TARGET.PROMPT')"
           :placeholder="$t('CATALOG_QUALITY.TARGET.PROMPT_PLACEHOLDER')"
           :disabled="readonly"
-          :maxlength="PROMPT_MAX_LENGTH"
           name="prompt"
         />
       </VcForm>
@@ -61,9 +60,6 @@ import type { QualityEntityType, QualityTarget } from "../../api_client/virtocom
 
 // legacy quality-target-details
 defineBlade({ url: "/catalog-quality-target", name: "CatalogQualityTargetDetails", permissions: ["catalog-quality:read"] });
-
-// The prompt is unlimited in the database; VcTextarea limits to 1024 characters by default
-const PROMPT_MAX_LENGTH = "1000000";
 
 const { t } = useI18n({ useScope: "global" });
 const { param, callParent, closeSelf } = useBlade();

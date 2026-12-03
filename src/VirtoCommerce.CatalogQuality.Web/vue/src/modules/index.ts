@@ -8,7 +8,7 @@ import { CATALOG_PRODUCT } from "./entityTypes";
 // Product details: "Product data score" widget (legacy widget registered into "itemDetail" for CatalogProduct)
 registerExternalWidget({
   id: "CatalogQualityProductDataScore",
-  title: "Product data score",
+  title: "CATALOG_QUALITY.WIDGET.TITLE",
   component: markRaw(
     defineComponent({
       name: "CatalogQualityProductDataScoreWidget",
